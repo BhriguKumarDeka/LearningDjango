@@ -67,3 +67,39 @@ def add(req):
   num1 = req.GET.get('num1')
   num2 = req.GET.get('num2')
   return HttpResponse(f"Addition= {int(num1)+int(num2)}")
+
+
+# TASK
+def admission(req):
+  name = req.GET.get('name')
+  age = req.GET.get('age')
+  course = req.GET.get('course')
+  
+  #Check missing parameters
+  if not name or not age or not course:
+    return HttpResponse("Error: Missing Parameters. Please provide name, age and course.")
+  
+  #Check if age is valid 
+  try:
+    age = int(age)
+  except ValueError:
+    return HttpResponse("Invalid Age", status=400)  
+  
+  if age < 18 or age > 30:
+    return HttpResponse("Invalid Age.", status=400)
+  
+  #Check Course
+  valid_courses= ["MCA", "BCA", "M. Tech", "MBA"]
+
+  if course not in valid_courses:
+    return HttpResponse("Course not available.")
+  
+  return HttpResponse(f"""
+                      Admission Details: <br><br>
+                      Name: {name} <br>
+                      Age: {age} <br>
+                      Course: {course}
+                      """)  
+  
+  
+  
